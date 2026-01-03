@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Lato:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 20 14% 4%;
+        --foreground: 30 7% 90%;
+        --card: 20 10% 10%;
+        --card-foreground: 30 7% 90%;
+        --popover: 20 10% 10%;
+        --popover-foreground: 30 7% 90%;
+        --primary: 45 67% 53%;
+        --primary-foreground: 0 0% 0%;
+        --secondary: 20 11% 15%;
+        --secondary-foreground: 30 7% 90%;
+        --muted: 20 11% 15%;
+        --muted-foreground: 30 5% 60%;
+        --accent: 0 64% 30%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 20 7% 26%;
+        --input: 20 7% 26%;
+        --ring: 45 67% 53%;
+        --radius: 2px;
+        
+        /* Custom colors */
+        --gold: #d4af37;
+        --gold-hover: #b5952f;
+        --blood-red: #7f1d1d;
+        --parchment: #f5e6c8;
+        --void: #0c0a09;
+        --paper: #1c1917;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-[#0c0a09] text-[#e7e5e4] font-lato;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-cinzel;
+    }
+    
+    .font-cinzel {
+        font-family: 'Cinzel', serif;
+    }
+    
+    .font-crimson {
+        font-family: 'Crimson Pro', serif;
+    }
+    
+    .font-lato {
+        font-family: 'Lato', sans-serif;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-[#d4af37] text-black font-cinzel font-bold uppercase tracking-widest 
+               hover:bg-[#b5952f] border-2 border-[#d4af37] transition-all duration-300 
+               shadow-[0_0_15px_rgba(212,175,55,0.3)] px-6 py-3;
+    }
+    
+    .btn-secondary {
+        @apply bg-transparent text-[#d4af37] border-2 border-[#d4af37] font-cinzel 
+               uppercase tracking-widest hover:bg-[#d4af37] hover:text-black 
+               transition-all duration-300 px-6 py-3;
+    }
+    
+    .btn-ghost {
+        @apply text-[#a8a29e] hover:text-[#d4af37] hover:bg-transparent 
+               font-lato uppercase tracking-wider transition-colors duration-200;
+    }
+    
+    .card-character {
+        @apply bg-[#1c1917] border border-[#44403c] hover:border-[#d4af37] 
+               transition-colors duration-300 relative overflow-hidden;
+    }
+    
+    .input-fantasy {
+        @apply bg-transparent border-b-2 border-[#44403c] focus:border-[#d4af37] 
+               rounded-none px-0 py-2 text-[#e7e5e4] placeholder:text-[#57534e] 
+               focus:ring-0 font-lato transition-colors w-full outline-none;
+    }
+    
+    .story-text {
+        @apply font-crimson text-lg leading-relaxed text-[#292524];
+    }
+    
+    .gold-glow {
+        @apply shadow-[0_0_20px_rgba(212,175,55,0.15)];
+    }
+    
+    .parchment-bg {
+        background: linear-gradient(135deg, #f5e6c8 0%, #e8d4a8 50%, #f5e6c8 100%);
+    }
+    
+    .drop-cap::first-letter {
+        @apply float-left text-6xl font-cinzel font-bold text-[#7f1d1d] mr-2 mt-1;
+    }
+}
+
+@layer utilities {
+    .text-gold {
+        color: #d4af37;
+    }
+    
+    .bg-void {
+        background-color: #0c0a09;
+    }
+    
+    .bg-paper {
+        background-color: #1c1917;
+    }
+    
+    .border-gold {
+        border-color: #d4af37;
+    }
+    
+    .scrollbar-fantasy::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    .scrollbar-fantasy::-webkit-scrollbar-track {
+        background: #1c1917;
+    }
+    
+    .scrollbar-fantasy::-webkit-scrollbar-thumb {
+        background: #44403c;
+        border-radius: 4px;
+    }
+    
+    .scrollbar-fantasy::-webkit-scrollbar-thumb:hover {
+        background: #d4af37;
+    }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-glowPulse {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Print styles for PDF */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
